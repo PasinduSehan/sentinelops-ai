@@ -1,0 +1,21 @@
+services:
+  backend:
+    build: ./backend
+    container_name: sentinelops-backend
+    ports:
+      - "8000:8000"
+    env_file:
+      - ./backend/.env
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ./backend/sentinelops.db:/app/sentinelops.db
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    container_name: sentinelops-frontend
+    ports:
+      - "5173:5173"
+    depends_on:
+      - backend
+    restart: unless-stopped
